@@ -18,7 +18,9 @@ end
 ---@param bufnr integer
 function M.split(vertical, bufnr)
   local cmd = vertical and 'vsplit' or 'split'
-
+  if vertical then
+    vim.o.splitright = true
+  end
   vim.cmd(cmd)
   local win = vim.api.nvim_get_current_win()
   vim.api.nvim_win_set_buf(win, bufnr)
